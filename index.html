@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html Alang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Núcleo ERP · Gestión Comercial Universal para Comercios y PyMEs</title>
+  <meta
+    name="description"
+    content="Controlá ventas de mostrador, código de barras, stock con Kardex, cuentas corrientes, caja y permisos de empleados desde un solo lugar. App Web Instalable (PWA)."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F2ECE4',
+            borderWarm: '#E4DCD1',
+            ink: '#1C1917',
+            muted: '#57534E',
+            earth: '#6B4F3A',
+            earthDark: '#523B2B',
+            sage: '#4A6B5D',
+            terracotta: '#B55942',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Animaciones suaves de aparición al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Patrón sutil de cuadrícula editorial */
+    .bg-editorial-grid {
+      background-image: radial-gradient(#D6CCC0 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+    }
+
+    /* Transiciones del mockup interactivo */
+    .mockup-transition {
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+    }
+
+    /* Acordeón FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#6B4F3A] selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE NAVEGACIÓN SUPERIOR FIJA (STICKY)                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/92 backdrop-blur-md border-b border-[#E4DCD1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Marca y Logo SVG geométrico minimalista -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-[#6B4F3A] group-hover:bg-[#523B2B] transition-colors flex items-center justify-center shadow-xs">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="#FAF8F5" />
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="#FAF8F5" fill-opacity="0.55" />
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="#FAF8F5" fill-opacity="0.55" />
+            <circle cx="17" cy="17" r="4" fill="#FAF8F5" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display font-bold text-lg text-[#1C1917] leading-none">
+            Núcleo ERP
+          </span>
+          <span class="block text-[11px] font-medium text-[#57534E] mt-1">
+            Gestión Comercial Universal
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación (Desktop) -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#57534E]">
+        <a href="#caracteristicas" class="hover:text-[#1C1917] transition-colors">Características</a>
+        <a href="#rubros" class="hover:text-[#1C1917] transition-colors">Rubros</a>
+        <a href="#roles-seguridad" class="hover:text-[#1C1917] transition-colors">Roles y Seguridad</a>
+        <a href="#faq" class="hover:text-[#1C1917] transition-colors">Preguntas Frecuentes</a>
+      </nav>
+
+      <!-- Botones separados hacia el portal de la app -->
+      <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+        <a
+          href="https://erp-orpin-pi.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[42px] px-4 rounded-xl bg-white border border-[#E4DCD1] hover:border-[#6B4F3A] hover:bg-[#F2ECE4]/50 text-[#1C1917] text-sm font-semibold inline-flex items-center gap-1.5 transition-all"
+        >
+          <span> al sistema</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#6B4F3A]"></i>
+        </a>
+
+        <a
+          href="https://erp-orpin-pi.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[42px] px-4 rounded-xl bg-[#6B4F3A] hover:bg-[#523B2B] text-white text-sm font-semibold inline-flex items-center gap-1.5 shadow-xs transition-all"
+        >
+          <span>Crear cuenta gratis</span>
+        </a>
+      </div>
+
+      <!-- Botón Hamburguesa Móvil -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menú de navegación"
+        class="lg:hidden min-h-[44px] min-w-[44px] rounded-xl bg-white border border-[#E4DCD1] flex items-center justify-center text-[#1C1917]"
+      >
+        <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+        <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+      </button>
+    </div>
+
+    <!-- Menú desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-[#E4DCD1] px-4 pt-3 pb-5 space-y-3">
+      <nav class="flex flex-col space-y-1 text-sm font-medium text-[#1C1917]">
+        <a href="#caracteristicas" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-[#F2ECE4]">Características</a>
+        <a href="#rubros" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-[#F2ECE4]">Rubros</a>
+        <a href="#roles-seguridad" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-[#F2ECE4]">Roles y Seguridad</a>
+        <a href="#faq" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-[#F2ECE4]">Preguntas Frecuentes</a>
+      </nav>
+      <div class="pt-2 border-t border-[#E4DCD1] grid grid-cols-1 gap-2.5">
+        <a
+          href="https://erp-orpin-pi.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[44px] px-4 rounded-xl bg-[#FAF8F5] border border-[#E4DCD1] text-[#1C1917] text-sm font-semibold flex items-center justify-center gap-1.5"
+        >
+          Ingresar al sistema <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#6B4F3A]"></i>
+        </a>
+        <a
+          href="https://erp-orpin-pi.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[44px] px-4 rounded-xl bg-[#6B4F3A] text-white text-sm font-semibold flex items-center justify-center"
+        >
+          Crear cuenta gratis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SECCIÓN HERO + MOCKUP INTERACTIVO EN VIVO                          -->
+  <!-- ===================================================================== -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden bg-editorial-grid border-b border-[#E4DCD1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Columna izquierda: Propuesta de valor -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2ECE4] border border-[#E4DCD1] text-xs font-semibold text-[#6B4F3A]">
+            <span class="w-2 h-2 rounded-full bg-[#4A6B5D] animate-pulse"></span>
+            App Web Instalable (PWA) · Celular y Computadora
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-[#1C1917] leading-[1.12] tracking-tight">
+            El sistema de gestión que se adapta a tu negocio, no al revés.
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl">
+            Controlá ventas de mostrador, código de barras, stock con Kardex, cuentas corrientes, caja y permisos de empleados desde un solo lugar. Sin instalaciones complejas.
+          </p>
+
+          <!-- Botones CTA principales -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a
+              href="https://erp-orpin-pi.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[50px] px-6 rounded-2xl bg-[#6B4F3A] hover:bg-[#523B2B] text-white font-semibold text-base inline-flex items-center justify-center gap-2 shadow-sm transition-all"
+            >
+              <span>Probar Núcleo ERP gratis</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+
+            <a
+              href="5493624000000?text=Hola!%20Quiero%20conocer%20m%C3%A1s%20sobre%20N%C3%BAcleo%20ERP"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[50px] px-6 rounded-2xl bg-white border border-[#E4DCD1] hover:border-[#4A6B5D] text-[#1C1917] font-semibold text-base inline-flex items-center justify-center gap-2 transition-all"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5 text-[#4A6B5D]"></i>
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Micro-indicadores de confianza -->
+          <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[#57534E]">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4A6B5D]"></i>
+              Alta inmediata en 2 minutos
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4A6B5D]"></i>
+              Lectura con pistola USB o cámara
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4A6B5D]"></i>
+              Comprobantes PDF con tu logo
+            </span>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Mockup Interactivo en vivo de Núcleo ERP -->
+        <div class="lg:col-span-6">
+          <div class="bg-white border border-[#E4DCD1] rounded-3xl shadow-xl overflow-hidden">
+            <!-- Barra superior del navegador + selector real de 5 temas -->
+            <div class="bg-[#F2ECE4] border-b border-[#E4DCD1] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#B55942]/70"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/70"></span>
+                <span class="w-3 h-3 rounded-full bg-[#4A6B5D]/70"></span>
+                <span class="ml-2 text-[11px] font-mono text-[#57534E] bg-white/80 px-2.5 py-0.5 rounded-md border border-[#E4DCD1]">
+                  erp-orpin-pi.vercel.app
+                </span>
+              </div>
+
+              <!-- Selector interactivo de las 5 paletas reales -->
+              <div class="flex items-center gap-2 bg-white px-2.5 py-1 rounded-xl border border-[#E4DCD1]">
+                <span class="text-[11px] font-semibold text-[#57534E]">Probá el tema:</span>
+                <div class="flex items-center gap-1.5" role="group" aria-label="Selector de color del sistema">
+                  <button
+                    type="button"
+                    data-theme-key="tierra"
+                    title="Tierra"
+                    class="theme-swatch w-5 h-5 rounded-full bg-[#6B4F3A] ring-2 ring-offset-1 ring-[#1C1917]/40 scale-110 transition-transform cursor-pointer"
+                  ></button>
+                  <button
+                    type="button"
+                    data-theme-key="azul"
+                    title="Azul / Celeste"
+                    class="theme-swatch w-5 h-5 rounded-full bg-[#0284C7] opacity-75 hover:opacity-100 transition-transform cursor-pointer"
+                  ></button>
+                  <button
+                    type="button"
+                    data-theme-key="verde"
+                    title="Verde / Claro"
+                    class="theme-swatch w-5 h-5 rounded-full bg-[#15803D] opacity-75 hover:opacity-100 transition-transform cursor-pointer"
+                  ></button>
+                  <button
+                    type="button"
+                    data-theme-key="rosado"
+                    title="Rosado / Claro"
+                    class="theme-swatch w-5 h-5 rounded-full bg-[#DB2777] opacity-75 hover:opacity-100 transition-transform cursor-pointer"
+                  ></button>
+                  <button
+                    type="button"
+                    data-theme-key="negro"
+                    title="Negro / Gris"
+                    class="theme-swatch w-5 h-5 rounded-full bg-[#18181B] opacity-75 hover:opacity-100 transition-transform cursor-pointer"
+                  ></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interior de la aplicación simulada -->
+            <div class="grid grid-cols-12 min-h-[395px] bg-[#FAF8F5]">
+              <!-- Sidebar simulado -->
+              <div id="mockup-sidebar" class="col-span-4 sm:col-span-3 bg-[#F2ECE4] border-r border-[#E4DCD1] p-3 flex flex-col justify-between mockup-transition">
+                <div class="space-y-3">
+                  <div class="flex items-center gap-2 pb-2.5 border-b border-[#E4DCD1]">
+                    <div id="mockup-logo-box" class="w-7 h-7 rounded-lg bg-[#6B4F3A] text-white text-xs font-bold flex items-center justify-center shrink-0 mockup-transition">
+                      N
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-[#1C1917] truncate">Almacén Norte</div>
+                      <div id="mockup-theme-label" class="text-[10px] text-[#57534E] truncate">Tema Tierra</div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1">
+                    <button
+                      type="button"
+                      data-mockup-tab="inicio"
+                      class="mockup-nav-btn w-full px-2.5 py-2 rounded-lg text-left text-xs font-semibold flex items-center gap-2 bg-[#6B4F3A] text-white mockup-transition cursor-pointer"
+                    >
+                      <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span>Inicio</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-mockup-tab="pos"
+                      class="mockup-nav-btn w-full px-2.5 py-2 rounded-lg text-left text-xs font-medium flex items-center gap-2 text-[#1C1917] hover:bg-white/60 mockup-transition cursor-pointer"
+                    >
+                      <i data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span>Operar</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-mockup-tab="catalogo"
+                      class="mockup-nav-btn w-full px-2.5 py-2 rounded-lg text-left text-xs font-medium flex items-center gap-2 text-[#1C1917] hover:bg-white/60 mockup-transition cursor-pointer"
+                    >
+                      <i data-lucide="package" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span>Catálogo</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-[#E4DCD1] flex items-center justify-between text-[10px] text-[#57534E]">
+                  <span class="truncate">Ignacio</span>
+                  <span id="mockup-role-badge" class="px-1.5 py-0.5 rounded bg-white border border-[#E4DCD1] font-semibold text-[#6B4F3A]">
+                    Admin
+                  </span>
+                </div>
+              </div>
+
+              <!-- Contenido central del mockup -->
+              <div class="col-span-8 sm:col-span-9 p-4 sm:p-5 space-y-4">
+                <!-- Vista Inicio dentro del mockup -->
+                <div id="mockup-view-inicio" class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-sm font-bold text-[#1C1917]">Hola, Ignacio</div>
+                      <div class="text-[11px] text-[#57534E]">Resumen operativo en tiempo real</div>
+                    </div>
+                    <button
+                      type="button"
+                      data-mockup-tab="pos"
+                      id="mockup-cta-btn"
+                      class="px-3 py-1.5 rounded-lg bg-[#6B4F3A] text-white text-xs font-semibold inline-flex items-center gap-1.5 mockup-transition cursor-pointer"
+                    >
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nueva Venta
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white border border-[#E4DCD1] rounded-xl p-3">
+                      <div class="text-[10px] font-semibold uppercase text-[#57534E]">Ventas de Hoy</div>
+                      <div class="text-base sm:text-lg font-bold text-[#1C1917] mt-0.5">$ 184.500</div>
+                      <div class="text-[10px] text-[#4A6B5D] font-medium">14 operaciones</div>
+                    </div>
+                    <div class="bg-white border border-[#E4DCD1] rounded-xl p-3">
+                      <div class="text-[10px] font-semibold uppercase text-[#57534E]">Saldo en Caja</div>
+                      <div class="text-base sm:text-lg font-bold text-[#1C1917] mt-0.5">$ 312.900</div>
+                      <div class="text-[10px] text-[#57534E]">Efectivo + Transf.</div>
+                    </div>
+                  </div>
+
+                  <div class="bg-white border border-[#E4DCD1] rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-[#1C1917]">
+                      <span class="flex items-center gap-1.5">
+                        <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-[#B55942]"></i>
+                        Alerta de Stock Mínimo
+                      </span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#B55942]/15 text-[#B55942]">
+                        2 ítems
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs py-1.5 px-2.5 rounded-lg bg-[#FAF8F5] border border-[#E4DCD1]">
+                      <span class="font-medium truncate">Yerba Mate Orgánica 1kg</span>
+                      <span class="font-bold text-[#B55942] shrink-0">3 / mín. 10</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs py-1.5 px-2.5 rounded-lg bg-[#FAF8F5] border border-[#E4DCD1]">
+                      <span class="font-medium truncate">Aceite de Oliva Extra Virgen</span>
+                      <span class="font-bold text-[#B55942] shrink-0">2 / mín. 6</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vista Mostrador / POS dentro del mockup -->
+                <div id="mockup-view-pos" class="hidden space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="text-sm font-bold text-[#1C1917]">Mostrador · Lector Rápido</div>
+                    <button
+                      type="button"
+                      id="simulate-scan-btn"
+                      class="px-2.5 py-1 rounded-lg bg-[#F2ECE4] hover:bg-[#E4DCD1] text-[#1C1917] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <i data-lucide="scan-barcode" class="w-3.5 h-3.5"></i> Simular escaneo 2*SKU
+                    </button>
+                  </div>
+
+                  <div class="bg-white border border-[#E4DCD1] rounded-xl p-2.5 flex items-center justify-between text-xs">
+                    <span class="font-mono text-[#57534E]">779494000796 · Miel Pura 1kg</span>
+                    <span id="scan-feedback-pill" class="px-2 py-0.5 rounded bg-[#4A6B5D]/15 text-[#4A6B5D] font-semibold">
+                      Pistola lista (F2)
+                    </span>
+                  </div>
+
+                  <div class="bg-white border border-[#E4DCD1] rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-[#1C1917]">Miel Pura 1kg</span>
+                      <span id="mockup-cart-qty" class="font-bold text-[#6B4F3A]">x1 · $ 10.000</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-[#1C1917]">Café Molido Tostado 500g</span>
+                      <span class="font-bold text-[#1C1917]">x1 · $ 14.500</span>
+                    </div>
+                    <div class="pt-2 border-t border-[#E4DCD1] flex items-center justify-between">
+                      <span class="text-xs text-[#57534E]">Total a cobrar</span>
+                      <span id="mockup-cart-total" class="text-base font-bold text-[#1C1917]">$ 24.500</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vista Catálogo dentro del mockup -->
+                <div id="mockup-view-catalogo" class="hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-bold text-[#1C1917]">Catálogo e Inventario</div>
+                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-[#4A6B5D]/15 text-[#4A6B5D] font-semibold">
+                      +15% aplicado con redondeo
+                    </span>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="bg-white border border-[#E4DCD1] rounded-xl p-2.5 flex items-center justify-between text-xs">
+                      <div>
+                        <div class="font-semibold text-[#1C1917]">Camisa Lino Arena</div>
+                        <div class="text-[10px] text-[#57534E]">Talle: L · Color: Arena</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-bold text-[#1C1917]">$ 42.000</div>
+                        <div class="text-[10px] text-[#4A6B5D]">Stock: 18 un.</div>
+                      </div>
+                    </div>
+                    <div class="bg-white border border-[#E4DCD1] rounded-xl p-2.5 flex items-center justify-between text-xs">
+                      <div>
+                        <div class="font-semibold text-[#1C1917]">Taladro Percutor 750W</div>
+                        <div class="text-[10px] text-[#57534E]">Marca: Bosch · Mandril: 13mm</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-bold text-[#1C1917]">$ 128.500</div>
+                        <div class="text-[10px] text-[#4A6B5D]">Stock: 7 un.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-center text-xs text-[#57534E] mt-3">
+            Hacé clic en los círculos de color superiores o navegá entre pestañas para probar la interfaz real.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SECCIÓN "UN SISTEMA, CUALQUIER RUBRO" (SELECTOR INTERACTIVO)       -->
+  <!-- ===================================================================== -->
+  <section id="rubros" class="py-16 sm:py-24 border-b border-[#E4DCD1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl mx-auto text-center space-y-3 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F2ECE4] text-[#6B4F3A]">
+          Variables dinámicas configurables
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1C1917]">
+          Un sistema, cualquier rubro
+        </h2>
+        <p class="text-base text-[#57534E] leading-relaxed">
+          Olvidate de los enlatados rígidos. Al crear tu empresa en Núcleo ERP definís exactamente qué atributos propios llevan tus productos o servicios, con cálculo automático de margen de ganancia.
+        </p>
+      </div>
+
+      <!-- Pestañas de los 5 rubros -->
+      <div class="flex flex-wrap justify-center gap-2 reveal" role="tablist" aria-label="Seleccionar rubro comercial">
+        <button
+          type="button"
+          data-industry="indumentaria"
+          class="industry-tab min-h-[44px] px-4 rounded-xl bg-[#6B4F3A] text-white text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-xs"
+        >
+          <i data-lucide="shirt" class="w-4 h-4"></i> Indumentaria
+        </button>
+        <button
+          type="button"
+          data-industry="vivero"
+          class="industry-tab min-h-[44px] px-4 rounded-xl bg-white border border-[#E4DCD1] hover:bg-[#F2ECE4] text-[#1C1917] text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer"
+        >
+          <i data-lucide="sprout" class="w-4 h-4 text-[#4A6B5D]"></i> Vivero / Jardinería
+        </button>
+        <button
+          type="button"
+          data-industry="ferreteria"
+          class="industry-tab min-h-[44px] px-4 rounded-xl bg-white border border-[#E4DCD1] hover:bg-[#F2ECE4] text-[#1C1917] text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer"
+        >
+          <i data-lucide="wrench" class="w-4 h-4 text-[#6B4F3A]"></i> Ferretería / Taller
+        </button>
+        <button
+          type="button"
+          data-industry="alimentos"
+          class="industry-tab min-h-[44px] px-4 rounded-xl bg-white border border-[#E4DCD1] hover:bg-[#F2ECE4] text-[#1C1917] text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer"
+        >
+          <i data-lucide="wheat" class="w-4 h-4 text-[#6B4F3A]"></i> Alimentos / Dietética
+        </button>
+        <button
+          type="button"
+          data-industry="electronica"
+          class="industry-tab min-h-[44px] px-4 rounded-xl bg-white border border-[#E4DCD1] hover:bg-[#F2ECE4] text-[#1C1917] text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer"
+        >
+          <i data-lucide="cpu" class="w-4 h-4 text-[#6B4F3A]"></i> Electrónica
+        </button>
+      </div>
+
+      <!-- Tarjeta dinámica de demostración del rubro -->
+      <div class="max-w-4xl mx-auto bg-white border border-[#E4DCD1] rounded-3xl p-6 sm:p-8 shadow-sm reveal">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Info del rubro y variables -->
+          <div class="md:col-span-7 space-y-5">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-[#E4DCD1]">
+              <div>
+                <span id="ind-badge" class="text-xs font-semibold uppercase tracking-wider text-[#6B4F3A]">
+                  Rubro Indumentaria
+                </span>
+                <h3 id="ind-product-name" class="font-display font-bold text-xl sm:text-2xl text-[#1C1917] mt-0.5">
+                  Camisa Lino Arena
+                </h3>
+              </div>
+              <span id="ind-sku" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#E4DCD1] text-[#57534E]">
+                SKU: IND-0482
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                Variables personalizadas configuradas por la empresa:
+              </div>
+              <div id="ind-attributes-grid" class="grid grid-cols-2 gap-2.5">
+                <!-- Se completa dinámicamente vía JS -->
+              </div>
+            </div>
+
+            <p id="ind-description" class="text-xs text-[#57534E] leading-relaxed">
+              Buscá en el mostrador directamente por talle, color o temporada sin crear decenas de códigos duplicados.
+            </p>
+          </div>
+
+          <!-- Cálculo automático de margen y stock -->
+          <div class="md:col-span-5 bg-[#FAF8F5] border border-[#E4DCD1] rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+              <span>Rentabilidad del Ítem</span>
+              <span id="ind-margin-badge" class="px-2.5 py-1 rounded-full bg-[#4A6B5D]/15 text-[#4A6B5D] font-bold">
+                +110% margen
+              </span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between py-2 border-b border-[#E4DCD1]">
+                <span class="text-[#57534E]">Costo Unitario</span>
+                <span id="ind-cost" class="font-semibold text-[#1C1917]">$ 20.000</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-[#E4DCD1]">
+                <span class="text-[#57534E]">Precio de Venta</span>
+                <span id="ind-price" class="font-bold text-lg text-[#1C1917]">$ 42.000</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="text-[#57534E]">Ganancia neta / un.</span>
+                <span id="ind-profit" class="font-bold text-[#4A6B5D]">+$ 22.000</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-[#E4DCD1] flex items-center justify-between text-xs">
+              <span class="text-[#57534E]">Stock disponible en Kardex:</span>
+              <span id="ind-stock" class="font-semibold text-[#1C1917]">24 unidades</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. CARACTERÍSTICAS PRINCIPALES (GRILLA DE 6 MÓDULOS CLAVE)            -->
+  <!-- ===================================================================== -->
+  <section id="caracteristicas" class="py-16 sm:py-24 bg-[#F2ECE4]/55 border-b border-[#E4DCD1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl mx-auto text-center space-y-3 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-[#E4DCD1] text-[#6B4F3A]">
+          Todo integrado en un solo lugar
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1C1917]">
+          Herramientas pensadas para la velocidad del mostrador
+        </h2>
+        <p class="text-base text-[#57534E]">
+          Cada módulo está diseñado para reducir clics, evitar errores de carga y darte control real sobre tu mercadería y tu caja.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Módulo 1 -->
+        <article class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-3.5 hover:border-[#6B4F3A] transition-colors reveal">
+          <div class="w-11 h-11 rounded-xl bg-[#F2ECE4] text-[#6B4F3A] flex items-center justify-center">
+            <i data-lucide="scan-barcode" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Mostrador Ultrarrápido y Código de Barras
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Lectura inmediata con pistola USB o Bluetooth, atajo de teclado <strong class="text-[#1C1917]">F2</strong>, multiplicador rápido (ej: <code class="px-1.5 py-0.5 rounded bg-[#FAF8F5] border border-[#E4DCD1] text-xs">6*SKU</code>) y escaneo directo con la cámara del celular.
+          </p>
+        </article>
+
+        <!-- Módulo 2 -->
+        <article class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-3.5 hover:border-[#6B4F3A] transition-colors reveal">
+          <div class="w-11 h-11 rounded-xl bg-[#F2ECE4] text-[#6B4F3A] flex items-center justify-center">
+            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Presupuestos y Comprobantes al Instante
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Armá presupuestos en segundos sin descontar stock, convertilos en venta confirmada con un clic y compartí comprobantes PDF con el logo de tu negocio o por WhatsApp.
+          </p>
+        </article>
+
+        <!-- Módulo 3 -->
+        <article class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-3.5 hover:border-[#6B4F3A] transition-colors reveal">
+          <div class="w-11 h-11 rounded-xl bg-[#F2ECE4] text-[#6B4F3A] flex items-center justify-center">
+            <i data-lucide="percent" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Catálogo Inteligente y Actualización Masiva
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Aplicá aumentos o descuentos porcentuales por categoría con redondeo automático ($1, $10, $50, $100), importá desde Excel/CSV y descargá tu Lista de Precios en PDF con fotos.
+          </p>
+        </article>
+
+        <!-- Módulo 4 -->
+        <article class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-3.5 hover:border-[#6B4F3A] transition-colors reveal">
+          <div class="w-11 h-11 rounded-xl bg-[#F2ECE4] text-[#6B4F3A] flex items-center justify-center">
+            <i data-lucide="arrow-up-down" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Stock con Kardex y Alertas Mínimas
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Trazabilidad completa de cada ingreso, egreso, venta, anulación y ajuste por conteo físico, con alertas automáticas antes de quedarte sin mercadería.
+          </p>
+        </article>
+
+        <!-- Módulo 5 -->
+        <article class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-3.5 hover:border-[#6B4F3A] transition-colors reveal">
+          <div class="w-11 h-11 rounded-xl bg-[#F2ECE4] text-[#6B4F3A] flex items-center justify-center">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Cuentas Corrientes y Control de Caja
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Gestión de saldos de clientes y proveedores, cobros parciales o totales, registro de gastos del turno y arqueo físico de efectivo para que los números siempre cierren.
+          </p>
+        </article>
+
+        <!-- Módulo 6 -->
+        <article class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-3.5 hover:border-[#6B4F3A] transition-colors reveal">
+          <div class="w-11 h-11 rounded-xl bg-[#F2ECE4] text-[#6B4F3A] flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Multi-dispositivo y PWA Instalable
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Funciona en Windows, Mac, Android y iPhone como aplicación instalada a pantalla completa, con sincronización en la nube en tiempo real entre el mostrador y tu celular.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SECCIÓN INTERACTIVA: ROLES Y CONTROL DE PERMISOS                   -->
+  <!-- ===================================================================== -->
+  <section id="roles-seguridad" class="py-16 sm:py-24 border-b border-[#E4DCD1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl mx-auto text-center space-y-3 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F2ECE4] text-[#6B4F3A]">
+          Seguridad y privacidad comercial
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1C1917]">
+          Roles y Control de Permisos
+        </h2>
+        <p class="text-base text-[#57534E]">
+          Invitá a tus empleados por correo electrónico con rol de Mostrador. Alterná el interruptor para comprobar qué ve el dueño y qué ve un cajero.
+        </p>
+
+        <!-- Switch Interactivo Administrador vs Mostrador -->
+        <div class="pt-3 flex justify-center">
+          <div class="inline-flex p-1.5 rounded-2xl bg-[#F2ECE4] border border-[#E4DCD1]" role="tablist" aria-label="Comparar vista de roles">
+            <button
+              type="button"
+              id="role-btn-admin"
+              class="min-h-[44px] px-5 rounded-xl bg-[#6B4F3A] text-white text-sm font-semibold inline-flex items-center gap-2 shadow-xs transition-all cursor-pointer"
+            >
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Administrador (Dueño)</span>
+            </button>
+            <button
+              type="button"
+              id="role-btn-mostrador"
+              class="min-h-[44px] px-5 rounded-xl text-[#57534E] hover:text-[#1C1917] text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <i data-lucide="store" class="w-4 h-4"></i>
+              <span>Mostrador (Cajero)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel comparativo interactivo -->
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+        <!-- Lista de permisos activos / restringidos -->
+        <div class="lg:col-span-5 bg-white border border-[#E4DCD1] rounded-3xl p-6 space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E4DCD1]">
+              <div>
+                <div id="role-title" class="font-display font-bold text-lg text-[#1C1917]">
+                  Vista Administrador (Dueño)
+                </div>
+                <p id="role-subtitle" class="text-xs text-[#57534E]">
+                  Control total financiero, operativo y de equipo
+                </p>
+              </div>
+              <span id="role-pill" class="text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-[#4A6B5D]/15 text-[#4A6B5D]">
+                Acceso Total
+              </span>
+            </div>
+
+            <ul id="role-permissions-list" class="space-y-2.5 text-sm">
+              <!-- Completado por JS -->
+            </ul>
+          </div>
+
+          <div class="pt-3 border-t border-[#E4DCD1] text-xs text-[#57534E] leading-relaxed">
+            <strong class="text-[#1C1917]">Blindaje en base de datos:</strong> las restricciones se validan también en el servidor con políticas de seguridad por fila (RLS).
+          </div>
+        </div>
+
+        <!-- Simulación visual de cómo cambia la pantalla del usuario -->
+        <div class="lg:col-span-7 bg-[#FAF8F5] border border-[#E4DCD1] rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+            <span>Vista previa en pantalla</span>
+            <span id="role-screen-tag" class="text-[#6B4F3A]">Operador: Ignacio (Admin)</span>
+          </div>
+
+          <!-- Bloque 1: Cabecera de Inicio -->
+          <div id="role-preview-kpi" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Completado por JS -->
+          </div>
+
+          <!-- Bloque 2: Tarjeta de producto y carrito -->
+          <div class="bg-white border border-[#E4DCD1] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                Detalle en Catálogo y Mostrador
+              </span>
+              <span id="role-price-lock-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#4A6B5D]/15 text-[#4A6B5D]">
+                Precio editable y costos visibles
+              </span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E4DCD1] flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-semibold text-[#1C1917]">Miel Orgánica 1kg</div>
+                <div id="role-cost-line" class="text-xs text-[#57534E] mt-0.5">
+                  Costo: <strong>$ 2.000</strong> · Margen: <strong class="text-[#4A6B5D]">+400%</strong>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-bold text-[#1C1917]">$ 10.000</div>
+                <div id="role-action-line" class="text-[11px] text-[#6B4F3A] font-medium">
+                  Editar · Ajustar Stock · Anular
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SECCIÓN "CÓMO EMPEZAR EN 3 PASOS"                                  -->
+  <!-- ===================================================================== -->
+  <section class="py-16 sm:py-24 bg-[#F2ECE4]/55 border-b border-[#E4DCD1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-2xl mx-auto text-center space-y-3 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-[#E4DCD1] text-[#6B4F3A]">
+          Puesta en marcha sin fricción
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1C1917]">
+          Cómo empezar en 3 pasos
+        </h2>
+        <p class="text-base text-[#57534E]">
+          No necesitás servidores ni técnicos para arrancar. Todo funciona desde tu navegador.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Paso 1 -->
+        <div class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-4 relative reveal">
+          <div class="w-10 h-10 rounded-xl bg-[#6B4F3A] text-white font-display font-bold text-base flex items-center justify-center">
+            1
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Creá tu cuenta y validá tu correo
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Ingresá tu email y contraseña en el portal de Núcleo ERP y confirmá el código numérico OTP de seguridad que llega al instante a tu casilla.
+          </p>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-4 relative reveal">
+          <div class="w-10 h-10 rounded-xl bg-[#6B4F3A] text-white font-display font-bold text-base flex items-center justify-center">
+            2
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Configurá tu negocio y variables
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Cargá el nombre de tu comercio, subí tu logo para los comprobantes PDF, elegí tu moneda y definí los atributos propios de tus ítems.
+          </p>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="bg-white border border-[#E4DCD1] rounded-2xl p-6 space-y-4 relative reveal">
+          <div class="w-10 h-10 rounded-xl bg-[#6B4F3A] text-white font-display font-bold text-base flex items-center justify-center">
+            3
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#1C1917]">
+            Cargá tu catálogo y empezá a vender
+          </h3>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Importá tus productos desde una planilla Excel/CSV o cargalos uno por uno, instalá la PWA en tus dispositivos y comenzá a operar en mostrador.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MODALIDADES / PLANES COMERCIALES                                   -->
+  <!-- ===================================================================== -->
+  <section id="modalidades" class="py-16 sm:py-24 border-b border-[#E4DCD1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-2xl mx-auto text-center space-y-3 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F2ECE4] text-[#6B4F3A]">
+          Modalidades de ingreso
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1C1917]">
+          Elegí cómo querés implementar Núcleo ERP
+        </h2>
+        <p class="text-base text-[#57534E]">
+          Podés empezar por tu cuenta hoy mismo o solicitar acompañamiento personalizado para dejar tu local operando llave en mano.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <!-- Modalidad 1: Autogestión -->
+        <div class="bg-white border border-[#E4DCD1] rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 reveal">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E4DCD1] text-[#57534E]">
+              Inicio inmediato
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[#1C1917]">
+              Acceso Directo / Autogestión
+            </h3>
+            <p class="text-sm text-[#57534E] leading-relaxed">
+              Ideal para comercios y emprendedores que quieren crear su cuenta hoy mismo y configurar su negocio en pocos minutos.
+            </p>
+
+            <ul class="space-y-3 pt-2 text-sm text-[#1C1917]">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#4A6B5D] shrink-0 mt-0.5"></i>
+                <span>Creación gratuita de cuenta con verificación OTP</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#4A6B5D] shrink-0 mt-0.5"></i>
+                <span>Configuración guiada de rubro, logo y variables</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#4A6B5D] shrink-0 mt-0.5"></i>
+                <span>Importación autónoma de catálogo vía Excel / CSV</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#4A6B5D] shrink-0 mt-0.5"></i>
+                <span>Manual interactivo integrado dentro del sistema</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="https://erp-orpin-pi.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full min-h-[48px] px-5 rounded-2xl bg-[#6B4F3A] hover:bg-[#523B2B] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-xs"
+          >
+            <span>Crear cuenta en la App</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Modalidad 2: Implementación Asistida -->
+        <div class="bg-[#F2ECE4] border-2 border-[#6B4F3A] rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 reveal">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#6B4F3A] text-white">
+              Llave en mano
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[#1C1917]">
+              Implementación Asistida para Comercios
+            </h3>
+            <p class="text-sm text-[#57534E] leading-relaxed">
+              Dejamos tu local listo para facturar desde el primer día con soporte directo y puesta a punto personalizada.
+            </p>
+
+            <ul class="space-y-3 pt-2 text-sm text-[#1C1917]">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6B4F3A] shrink-0 mt-0.5"></i>
+                <span>Carga inicial y depuración de tu catálogo desde Excel</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6B4F3A] shrink-0 mt-0.5"></i>
+                <span>Configuración de lectores de código de barras USB/BT</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6B4F3A] shrink-0 mt-0.5"></i>
+                <span>Alta de cuentas de cajeros con rol Mostrador</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6B4F3A] shrink-0 mt-0.5"></i>
+                <span>Instalación de PWA en las PC y celulares del local</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="https://wa.me/5493624590032?text=Hola!%20Quiero%20consultar%20por%20la%20Implementaci%C3%B3n%20Asistida%20de%20N%C3%BAcleo%20ERP"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full min-h-[48px] px-5 rounded-2xl bg-white hover:bg-[#FAF8F5] border border-[#6B4F3A] text-[#1C1917] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4 text-[#4A6B5D]"></i>
+            <span>Hablar por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. PREGUNTAS FRECUENTES (ACORDEÓN INTERACTIVO)                        -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-[#F2ECE4]/45 border-b border-[#E4DCD1]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="text-center space-y-3 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-[#E4DCD1] text-[#6B4F3A]">
+          Dudas habituales
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1C1917]">
+          Preguntas Frecuentes
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal" id="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white border border-[#E4DCD1] rounded-2xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="faq-trigger w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-[#1C1917] cursor-pointer"
+          >
+            <span>¿Tengo que instalar algún programa pesado en la computadora?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#6B4F3A] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-4 text-sm text-[#57534E] leading-relaxed">
+              No. Núcleo ERP funciona directamente desde el navegador web (Chrome, Edge, Safari) y puede instalarse como aplicación progresiva (PWA) en el escritorio o en la pantalla de inicio del celular para abrirse a pantalla completa sin ocupar espacio ni requerir mantenimiento técnico.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white border border-[#E4DCD1] rounded-2xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="faq-trigger w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-[#1C1917] cursor-pointer"
+          >
+            <span>¿Funciona con lectores de código de barras y celulares?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#6B4F3A] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-4 text-sm text-[#57534E] leading-relaxed">
+              Sí. Es compatible con cualquier pistola lectora de código de barras USB o Bluetooth (con modo foco automático, pitido de confirmación y multiplicador rápido como <code class="px-1.5 py-0.5 rounded bg-[#FAF8F5] border border-[#E4DCD1] text-xs">6*SKU</code>). Además, desde el celular podés escanear códigos directamente usando la cámara integrada.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white border border-[#E4DCD1] rounded-2xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="faq-trigger w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-[#1C1917] cursor-pointer"
+          >
+            <span>¿Mis empleados pueden ver cuánto gano o modificar precios?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#6B4F3A] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-4 text-sm text-[#57534E] leading-relaxed">
+              No. Al invitar a un empleado con rol <strong class="text-[#1C1917]">Mostrador</strong>, el sistema oculta automáticamente la recaudación mensual, las ventas totales del día, los costos unitarios y los márgenes de ganancia. Tampoco puede editar precios en el carrito, registrar compras ni anular comprobantes.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white border border-[#E4DCD1] rounded-2xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="faq-trigger w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-[#1C1917] cursor-pointer"
+          >
+            <span>¿Puedo usarlo si tengo varios rubros o productos con distintos detalles?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#6B4F3A] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-4 text-sm text-[#57534E] leading-relaxed">
+              Totalmente. Podés configurar variables dinámicas propias de tu comercio (por ejemplo: Talle y Color en indumentaria; Lote y Vencimiento en alimentos; Marca y Potencia en ferretería) y el buscador del mostrador filtra por cualquiera de esos datos al instante.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white border border-[#E4DCD1] rounded-2xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="faq-trigger w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-[#1C1917] cursor-pointer"
+          >
+            <span>¿Mis datos están seguros y respaldados?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#6B4F3A] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-4 text-sm text-[#57534E] leading-relaxed">
+              Sí. Toda la información se almacena en la nube sobre PostgreSQL con aislamiento estricto por empresa (Row-Level Security), autenticación verificada por código OTP y operaciones transaccionales atómicas que garantizan que el stock y la caja nunca se desfasen.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER PROFESIONAL CON SEPARACIÓN EXPLÍCITA DE ENLACES             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E4DCD1]">
+        <!-- Identidad del producto -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#6B4F3A] flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="2" fill="#FAF8F5" />
+                <rect x="13" y="3" width="8" height="8" rx="2" fill="#FAF8F5" fill-opacity="0.55" />
+                <rect x="3" y="13" width="8" height="8" rx="2" fill="#FAF8F5" fill-opacity="0.55" />
+                <circle cx="17" cy="17" r="4" fill="#FAF8F5" />
+              </svg>
+            </div>
+            <span class="font-display font-bold text-lg text-[#1C1917]">Núcleo ERP</span>
+          </div>
+          <p class="text-sm text-[#57534E] leading-relaxed max-w-sm">
+            Sitio comercial e informativo del producto. Diseñado para comercios, distribuidoras y emprendedores que buscan claridad operativa sin complejidad innecesaria.
+          </p>
+        </div>
+
+        <!-- Navegación del sitio -->
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <div class="font-display font-bold text-[#1C1917]">Producto</div>
+          <ul class="space-y-2 text-[#57534E]">
+            <li><a href="#caracteristicas" class="hover:text-[#1C1917]">Módulos y funciones</a></li>
+            <li><a href="#rubros" class="hover:text-[#1C1917]">Adaptación por rubro</a></li>
+            <li><a href="#roles-seguridad" class="hover:text-[#1C1917]">Roles Admin y Mostrador</a></li>
+            <li><a href="#modalidades" class="hover:text-[#1C1917]">Modalidades de uso</a></li>
+            <li><a href="#faq" class="hover:text-[#1C1917]">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <!-- Portal operativo separado explícitamente -->
+        <div class="md:col-span-4 space-y-3">
+          <div class="font-display font-bold text-sm text-[#1C1917]">
+            Portal Operativo de la Aplicación
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E4DCD1] space-y-2.5">
+            <p class="text-xs text-[#57534E] leading-relaxed">
+              ¿Ya tenés tu cuenta o querés registrar tu negocio? Ingresá directamente al entorno operativo:
+            </p>
+            <a
+              href="https://erp-orpin-pi.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#6B4F3A] hover:underline break-all"
+            >
+              <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Portal de acceso: erp-orpin-pi.vercel.app</span>
+            </a>
+            <div class="pt-1">
+              <a
+                href="https://erp-orpin-pi.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-4 rounded-xl bg-[#6B4F3A] hover:bg-[#523B2B] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              >
+                Abrir Núcleo ERP <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie legal y privacidad -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57534E]">
+        <div>
+          © 2026 Núcleo ERP. Todos los derechos reservados.
+        </div>
+        <div class="text-center sm:text-right">
+          Privacidad y seguridad: cada empresa opera en un entorno aislado y protegido mediante autenticación verificada.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS DE INTERACTIVIDAD                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    // Inicializar iconos Lucide
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    // 1. Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // 2. Mockup Interactivo del Hero (5 temas reales + pestañas + simulación de escaneo)
+    const THEMES = {
+      tierra: { name: 'Tema Tierra', accent: '#6B4F3A', light: '#F2ECE4' },
+      azul: { name: 'Tema Azul', accent: '#0284C7', light: '#E0F2FE' },
+      verde: { name: 'Tema Verde', accent: '#15803D', light: '#DCFCE7' },
+      rosado: { name: 'Tema Rosado', accent: '#DB2777', light: '#FCE7F3' },
+      negro: { name: 'Tema Negro', accent: '#18181B', light: '#E4E4E7' },
+    };
+
+    let currentMockupTheme = 'tierra';
+    let currentMockupTab = 'inicio';
+    let mielQty = 1;
+
+    const mockupSidebar = document.getElementById('mockup-sidebar');
+    const mockupLogoBox = document.getElementById('mockup-logo-box');
+    const mockupThemeLabel = document.getElementById('mockup-theme-label');
+    const mockupRoleBadge = document.getElementById('mockup-role-badge');
+    const mockupCtaBtn = document.getElementById('mockup-cta-btn');
+    const themeSwatches = document.querySelectorAll('.theme-swatch');
+    const mockupNavBtns = document.querySelectorAll('.mockup-nav-btn');
+
+    function renderMockupState() {
+      const t = THEMES[currentMockupTheme];
+      if (!t) return;
+
+      mockupSidebar.style.backgroundColor = t.light;
+      mockupLogoBox.style.backgroundColor = t.accent;
+      mockupThemeLabel.textContent = t.name;
+      mockupRoleBadge.style.color = t.accent;
+      if (mockupCtaBtn) mockupCtaBtn.style.backgroundColor = t.accent;
+
+      themeSwatches.forEach((btn) => {
+        const active = btn.dataset.themeKey === currentMockupTheme;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-offset-1', active);
+        btn.classList.toggle('ring-[#1C1917]/40', active);
+        btn.classList.toggle('scale-110', active);
+        btn.classList.toggle('opacity-75', !active);
+      });
+
+      mockupNavBtns.forEach((btn) => {
+        const active = btn.dataset.mockupTab === currentMockupTab;
+        if (active) {
+          btn.style.backgroundColor = t.accent;
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = '#1C1917';
+        }
+      });
+
+      ['inicio', 'pos', 'catalogo'].forEach((tabKey) => {
+        const viewEl = document.getElementById(`mockup-view-${tabKey}`);
+        if (viewEl) {
+          viewEl.classList.toggle('hidden', tabKey !== currentMockupTab);
+        }
+      });
+    }
+
+    themeSwatches.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentMockupTheme = btn.dataset.themeKey;
+        renderMockupState();
+      });
+    });
+
+    document.querySelectorAll('[data-mockup-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentMockupTab = btn.dataset.mockupTab;
+        renderMockupState();
+      });
+    });
+
+    const simulateScanBtn = document.getElementById('simulate-scan-btn');
+    if (simulateScanBtn) {
+      simulateScanBtn.addEventListener('click', () => {
+        mielQty += 2;
+        const qtyEl = document.getElementById('mockup-cart-qty');
+        const totalEl = document.getElementById('mockup-cart-total');
+        const feedbackEl = document.getElementById('scan-feedback-pill');
+        const total = mielQty * 10000 + 14500;
+
+        if (qtyEl) qtyEl.textContent = `x${mielQty} · $ ${(mielQty * 10000).toLocaleString('es-AR')}`;
+        if (totalEl) totalEl.textContent = `$ ${total.toLocaleString('es-AR')}`;
+        if (feedbackEl) {
+          feedbackEl.textContent = '+2 Miel Pura escaneada';
+          setTimeout(() => {
+            feedbackEl.textContent = 'Pistola lista (F2)';
+          }, 1800);
+        }
+      });
+    }
+
+    // 3. Selector Interactivo de Rubros
+    const INDUSTRIES = {
+      indumentaria: {
+        badge: 'Rubro Indumentaria',
+        name: 'Camisa Lino Arena',
+        sku: 'SKU: IND-0482',
+        attrs: [
+          { label: 'Talle', value: 'L' },
+          { label: 'Color', value: 'Arena' },
+          { label: 'Temporada', value: 'Primavera / Verano' },
+          { label: 'Composición', value: '100% Lino' },
+        ],
+        desc: 'Buscá en el mostrador directamente por talle, color o temporada sin crear decenas de códigos duplicados.',
+        cost: '$ 20.000',
+        price: '$ 42.000',
+        profit: '+$ 22.000',
+        margin: '+110% margen',
+        stock: '24 unidades',
+      },
+      vivero: {
+        badge: 'Rubro Vivero / Jardinería',
+        name: 'Monstera Deliciosa',
+        sku: 'SKU: VIV-109',
+        attrs: [
+          { label: 'Especie', value: 'Interior Tropical' },
+          { label: 'Maceta', value: 'Soplada N° 22' },
+          { label: 'Luz', value: 'Media sombra' },
+          { label: 'Riego', value: 'Moderado' },
+        ],
+        desc: 'Identificá cada planta por tamaño de maceta, exposición solar o especie y descargá listas PDF con fotos para tus clientes.',
+        cost: '$ 6.500',
+        price: '$ 15.000',
+        profit: '+$ 8.500',
+        margin: '+131% margen',
+        stock: '14 unidades',
+      },
+      ferreteria: {
+        badge: 'Rubro Ferretería / Taller',
+        name: 'Taladro Percutor 750W',
+        sku: 'SKU: FER-8831',
+        attrs: [
+          { label: 'Marca', value: 'Bosch' },
+          { label: 'Potencia', value: '750 W' },
+          { label: 'Mandril', value: '13 mm metálico' },
+          { label: 'Garantía', value: '12 meses' },
+        ],
+        desc: 'Actualizá listas de precios completas por porcentaje con redondeo automático a $50 o $100 ante cambios de proveedores.',
+        cost: '$ 82.000',
+        price: '$ 128.500',
+        profit: '+$ 46.500',
+        margin: '+57% margen',
+        stock: '7 unidades',
+      },
+      alimentos: {
+        badge: 'Rubro Alimentos / Dietética',
+        name: 'Miel Orgánica Multifloral',
+        sku: 'SKU: 779494000796',
+        attrs: [
+          { label: 'Lote', value: 'L-2026-11' },
+          { label: 'Vencimiento', value: '11 / 2027' },
+          { label: 'Peso Neto', value: '1.000 g' },
+          { label: 'Envase', value: 'Frasco Vidrio' },
+        ],
+        desc: 'Escaneá códigos EAN-13 desde el mostrador o con la cámara del celular y controlá vencimientos y lotes con Kardex.',
+        cost: '$ 2.000',
+        price: '$ 10.000',
+        profit: '+$ 8.000',
+        margin: '+400% margen',
+        stock: '100 unidades',
+      },
+      electronica: {
+        badge: 'Rubro Electrónica',
+        name: 'Auriculares Inalámbricos ANC',
+        sku: 'SKU: ELE-5520',
+        attrs: [
+          { label: 'Modelo', value: 'Studio Pro X2' },
+          { label: 'Conectividad', value: 'Bluetooth 5.3' },
+          { label: 'Batería', value: '30 horas' },
+          { label: 'Color', value: 'Grafito' },
+        ],
+        desc: 'Armá presupuestos formales en PDF con logo en segundos y convertilos en venta confirmada cuando el cliente aprueba.',
+        cost: '$ 45.000',
+        price: '$ 79.900',
+        profit: '+$ 34.900',
+        margin: '+78% margen',
+        stock: '11 unidades',
+      },
+    };
+
+    const industryTabs = document.querySelectorAll('.industry-tab');
+
+    function selectIndustry(key) {
+      const data = INDUSTRIES[key];
+      if (!data) return;
+
+      industryTabs.forEach((tab) => {
+        const active = tab.dataset.industry === key;
+        if (active) {
+          tab.className =
+            'industry-tab min-h-[44px] px-4 rounded-xl bg-[#6B4F3A] text-white text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-xs';
+        } else {
+          tab.className =
+            'industry-tab min-h-[44px] px-4 rounded-xl bg-white border border-[#E4DCD1] hover:bg-[#F2ECE4] text-[#1C1917] text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer';
+        }
+      });
+
+      document.getElementById('ind-badge').textContent = data.badge;
+      document.getElementById('ind-product-name').textContent = data.name;
+      document.getElementById('ind-sku').textContent = data.sku;
+      document.getElementById('ind-description').textContent = data.desc;
+      document.getElementById('ind-cost').textContent = data.cost;
+      document.getElementById('ind-price').textContent = data.price;
+      document.getElementById('ind-profit').textContent = data.profit;
+      document.getElementById('ind-margin-badge').textContent = data.margin;
+      document.getElementById('ind-stock').textContent = data.stock;
+
+      const grid = document.getElementById('ind-attributes-grid');
+      grid.innerHTML = data.attrs
+        .map(
+          (a) => `
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E4DCD1]">
+            <div class="text-[11px] text-[#57534E]">${a.label}</div>
+            <div class="text-sm font-semibold text-[#1C1917]">${a.value}</div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    industryTabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectIndustry(tab.dataset.industry));
+    });
+
+    // Inicializar rubro por defecto
+    selectIndustry('indumentaria');
+
+    // 4. Switch Interactivo de Roles (Administrador vs Mostrador)
+    const btnRoleAdmin = document.getElementById('role-btn-admin');
+    const btnRoleMostrador = document.getElementById('role-btn-mostrador');
+
+    function selectRole(role) {
+      const isAdmin = role === 'admin';
+
+      if (isAdmin) {
+        btnRoleAdmin.className =
+          'min-h-[44px] px-5 rounded-xl bg-[#6B4F3A] text-white text-sm font-semibold inline-flex items-center gap-2 shadow-xs transition-all cursor-pointer';
+        btnRoleMostrador.className =
+          'min-h-[44px] px-5 rounded-xl text-[#57534E] hover:text-[#1C1917] text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer';
+      } else {
+        btnRoleMostrador.className =
+          'min-h-[44px] px-5 rounded-xl bg-[#6B4F3A] text-white text-sm font-semibold inline-flex items-center gap-2 shadow-xs transition-all cursor-pointer';
+        btnRoleAdmin.className =
+          'min-h-[44px] px-5 rounded-xl text-[#57534E] hover:text-[#1C1917] text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer';
+      }
+
+      document.getElementById('role-title').textContent = isAdmin
+        ? 'Vista Administrador (Dueño)'
+        : 'Vista Mostrador (Cajero)';
+      document.getElementById('role-subtitle').textContent = isAdmin
+        ? 'Control total financiero, operativo y de equipo'
+        : 'Operación ágil de ventas con información financiera protegida';
+
+      const pill = document.getElementById('role-pill');
+      pill.textContent = isAdmin ? 'Acceso Total' : 'Finanzas Ocultas';
+      pill.className = isAdmin
+        ? 'text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-[#4A6B5D]/15 text-[#4A6B5D]'
+        : 'text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-[#6B4F3A]/15 text-[#6B4F3A]';
+
+      document.getElementById('role-screen-tag').textContent = isAdmin
+        ? 'Operador: Ignacio (Admin)'
+        : 'Operador: Lucas (Mostrador)';
+
+      const permissions = isAdmin
+        ? [
+            { ok: true, text: 'Recaudación mensual, ventas del día y margen bruto' },
+            { ok: true, text: 'Costos unitarios y actualización masiva de precios' },
+            { ok: true, text: 'Edición libre de precio unitario en el carrito' },
+            { ok: true, text: 'Compras a proveedores, ajuste de stock y anulaciones' },
+            { ok: true, text: 'Invitación y revocación de empleados por correo' },
+          ]
+        : [
+            { ok: true, text: 'Mostrador de ventas, escáner y presupuestos PDF' },
+            { ok: true, text: 'Consulta de precios de venta y stock disponible' },
+            { ok: true, text: 'Registro de cobros de clientes y gastos de turno' },
+            { ok: false, text: 'Recaudación del mes, margen bruto y saldo de caja ocultos' },
+            { ok: false, text: 'Costos, edición de precios y anulaciones bloqueados' },
+          ];
+
+      document.getElementById('role-permissions-list').innerHTML = permissions
+        .map(
+          (p) => `
+          <li class="flex items-start gap-2.5 ${p.ok ? 'text-[#1C1917]' : 'text-[#57534E]'}">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold ${
+              p.ok ? 'bg-[#4A6B5D]/15 text-[#4A6B5D]' : 'bg-[#B55942]/15 text-[#B55942]'
+            }">
+              ${p.ok ? '✓' : '✕'}
+            </span>
+            <span>${p.text}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      const kpiContainer = document.getElementById('role-preview-kpi');
+      if (isAdmin) {
+        kpiContainer.innerHTML = `
+          <div class="bg-white border border-[#E4DCD1] rounded-2xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">Facturación del Mes</div>
+            <div class="text-2xl font-bold text-[#1C1917] mt-1">$ 2.845.000</div>
+            <div class="text-xs font-medium text-[#4A6B5D] mt-0.5">Margen bruto: $ 1.180.000</div>
+          </div>
+          <div class="bg-white border border-[#E4DCD1] rounded-2xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">Saldo Acumulado en Caja</div>
+            <div class="text-2xl font-bold text-[#1C1917] mt-1">$ 492.300</div>
+            <div class="text-xs text-[#57534E] mt-0.5">Efectivo físico + cuentas</div>
+          </div>
+        `;
+      } else {
+        kpiContainer.innerHTML = `
+          <div class="bg-white border border-[#E4DCD1] rounded-2xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6B4F3A]">Acceso Rápido</div>
+            <div class="text-base font-bold text-[#1C1917] mt-1">Mostrador y Presupuestos</div>
+            <div class="text-xs text-[#57534E] mt-0.5">Métricas mensuales ocultas</div>
+          </div>
+          <div class="bg-white border border-[#E4DCD1] rounded-2xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6B4F3A]">Operación de Turno</div>
+            <div class="text-base font-bold text-[#1C1917] mt-1">Cobros y Gastos en Caja</div>
+            <div class="text-xs text-[#57534E] mt-0.5">Saldo histórico reservado al dueño</div>
+          </div>
+        `;
+      }
+
+      const lockBadge = document.getElementById('role-price-lock-badge');
+      lockBadge.textContent = isAdmin
+        ? 'Precio editable y costos visibles'
+        : 'Precio bloqueado al valor de lista';
+      lockBadge.className = isAdmin
+        ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#4A6B5D]/15 text-[#4A6B5D]'
+        : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#B55942]/15 text-[#B55942]';
+
+      document.getElementById('role-cost-line').innerHTML = isAdmin
+        ? 'Costo: <strong>$ 2.000</strong> · Margen: <strong class="text-[#4A6B5D]">+400%</strong>'
+        : 'Stock disponible: <strong>100 un.</strong> · Costo oculto';
+
+      document.getElementById('role-action-line').textContent = isAdmin
+        ? 'Editar · Ajustar Stock · Anular'
+        : 'Solo lectura · Venta autorizada';
+    }
+
+    btnRoleAdmin.addEventListener('click', () => selectRole('admin'));
+    btnRoleMostrador.addEventListener('click', () => selectRole('mostrador'));
+
+    // Inicializar vista de rol por defecto
+    selectRole('admin');
+
+    // 5. Acordeón de Preguntas Frecuentes
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach((other) => {
+          other.classList.remove('open');
+          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // 6. Animaciones suaves al hacer scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
